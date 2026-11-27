@@ -1,26 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { profile, siteUrl } from "@/data/content";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-const body = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
+const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 // Only used for small labels, so it shouldn't compete with the hero for bandwidth.
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-  preload: false,
-});
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", preload: false });
 
 const title = `${profile.name} · ${profile.roles.join(" & ")}`;
 const description =
@@ -53,14 +39,14 @@ export const metadata: Metadata = {
 
 // Browser UI colour on mobile (address bar), matching the dark site.
 export const viewport: Viewport = {
-  themeColor: "#181412",
+  themeColor: "#15181b",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <body>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body suppressHydrationWarning>
         {children}
         <SpeedInsights />
       </body>
