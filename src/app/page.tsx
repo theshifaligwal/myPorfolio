@@ -1,7 +1,7 @@
 import HeroFrame from "@/components/HeroFrame";
 import ProjectGrid from "@/components/ProjectGrid";
 import Social from "@/components/Social";
-import { ArrowIcon, ChevronIcon, MailIcon } from "@/components/Icons";
+import { ArrowIcon, MailIcon } from "@/components/Icons";
 import {
   siteUrl,
   profile,
@@ -72,13 +72,8 @@ function Header({ label, title, desc, marker }: { label: string; title: string; 
 function Collapse({ id, label, title, children }: { id?: string; label: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="panel">
-      <details className="collapse">
-        <summary>
-          <Header label={label} title={title} />
-          <span className="chev" aria-hidden="true"><ChevronIcon /></span>
-        </summary>
-        {children}
-      </details>
+      <Header label={label} title={title} />
+      {children}
     </section>
   );
 }
